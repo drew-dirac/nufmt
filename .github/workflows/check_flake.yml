@@ -12,4 +12,7 @@ jobs:
     steps:
     - uses: actions/checkout@v3
     - uses: cachix/install-nix-action@v20
-    - run: nix flake check
+    - name: check nix flake
+      run: nix flake check
+    - name: check nix build
+      run: nix build
