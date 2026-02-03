@@ -30,19 +30,23 @@
           text =
             # patch
             ''
-              diff --git a/tests/main.rs b/tests/main.rs
-              index c3a2b64..173aea0 100644
-              --- a/tests/main.rs
-              +++ b/tests/main.rs
-              @@ -8,7 +8,7 @@ let one = 1
-               const VALID: &str = "# beginning of script comment
-               let one = 1
-               ";
-              -const TEST_BINARY: &str = "target/debug/nufmt";
-              +const TEST_BINARY: &str = "target/@target_triple@/release/nufmt";
+              diff --git a/tests/ground_truth.rs b/tests/ground_truth.rs
+              index 1234567..abcdefg 100644
+              --- a/tests/ground_truth.rs
+              +++ b/tests/ground_truth.rs
+              @@ -20,6 +20,12 @@ pub fn get_test_binary() -> PathBuf {
+                       }
+                   }
 
-               #[test]
-               fn failure_with_invalid_config() {
+              +    // Try Nix build path (target/<triple>/release)
+              +    let nix_path = PathBuf::from("target").join("@target_triple@").join("release").join(exe_name);
+              +    if nix_path.exists() {
+              +        return nix_path.canonicalize().unwrap_or(nix_path);
+              +    }
+              +
+                   // Try default target directory
+                   let default_path = PathBuf::from("target").join("debug").join(exe_name);
+                   if default_path.exists() {
             '';
         };
       in
